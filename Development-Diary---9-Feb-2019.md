@@ -79,3 +79,6 @@ Then I update the push method as follow:
 Try again, it works!
 
 Now I can see on AWS console that there is one message available in myQueue1.fifo
+
+Tried to insert two more messages! Here is magic!
+
