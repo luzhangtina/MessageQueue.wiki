@@ -57,3 +57,25 @@ Then the second problem came up:
 ```
 Exception in thread "main" com.amazonaws.services.sqs.model.AmazonSQSException: The request must contain the parameter MessageGroupId. (Service: AmazonSQS; Status Code: 400; Error Code: MissingParameter; Request ID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
 ```
+The reason for the error is that [FIFO queue logic applies only per message group ID. Each message group ID represents a distinct ordered message group within an Amazon SQS queue. For each message group ID, all messages are sent and received in strict order. However, messages with different message group ID values might be sent and received out of order. You must associate a message group ID with a message. If you don't provide a message group ID, the action fails. If you require a single group of ordered messages, provide the same message group ID for messages sent to the FIFO queue.](https://docs.amazonaws.cn/en_us/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html)
+
+Then I update the push method as follow:
+```
+    @Override
+    public boolean push(String queueUrl, String... messages) {
+        AmazonSQS sqsClient = getSqsClient();
+
+        for (String message : messages) {
+            SendMessageRequest messageRequest = new SendMessageRequest()
+                    .withQueueUrl(queueUrl)
+                    .withMessageBody(message)
+                    .withMessageGroupId("messageGroupId1");
+            sqsClient.sendMessage(messageRequest);
+        }
+        return true;
+    }
+```
+
+Try again, it works!
+
+Now I can see on AWS console that there is one message available in myQueue1.fifo
