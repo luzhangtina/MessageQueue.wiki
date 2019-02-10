@@ -82,3 +82,4 @@ Now I can see on AWS console that there is one message available in myQueue1.fif
 
 Tried to insert two more messages! Here is magic!
 
+![](images/aws_push)
