@@ -1,8 +1,8 @@
-Today I am going to test the pull and delete method.
+Today I am going to test the pull and delete methods.
 
 First, I am going to push three messages to myQueue1.fifo, which are "hello", "world" and "java".
 
-Then I pull 3 messages from AWS console. 
+Then I pull 3 messages from AWS console to check if messages are in queue as expected. 
 ![](images/aws_pull_on_console)
 
 The pull method is as follow:
